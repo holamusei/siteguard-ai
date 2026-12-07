@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteGuard AI — Tu sitio web. Siempre monitoreado.</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" onclick="show('landing');return false">🛡 SiteGuard <b>AI</b></a>
+  <nav id="navPublic">
+    <a href="#como">Cómo funciona</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div class="top-actions"><button class="btn ghost" onclick="show('login')">Entrar</button><button class="btn" onclick="show('register')">Empezar gratis</button></div>
+</header>
+
+<main>
+<!-- LANDING -->
+<section id="view-landing" class="view">
+  <div class="hero">
+    <div>
+      <span class="pill">Monitoreo real, sin datos inventados</span>
+      <h1>Tu sitio web.<br>Siempre monitoreado.</h1>
+      <p>SiteGuard AI vigila tu web, detecta caídas, mide el tiempo de respuesta y revisa tu certificado SSL. Cuando algo falla, te avisa por correo.</p>
+      <button class="btn big" onclick="show('register')">Empezar gratis</button>
+      <button class="btn ghost big" onclick="show('login')">Ya tengo cuenta</button>
+      <p class="muted">Plan Gratis: 1 sitio, cada 10 minutos, historial de 24 horas. Sin tarjeta.</p>
+    </div>
+    <div class="preview">
+      <div class="preview-head">● ● ● &nbsp; Panel de SiteGuard AI</div>
+      <div class="statrow"><div class="stat"><b id="pvTotal">—</b><span>Sitios</span></div><div class="stat ok"><b>En línea</b><span>Estado</span></div><div class="stat"><b id="pvMs">—</b><span>Tiempo medio</span></div><div class="stat"><b id="pvUp">—</b><span>Uptime</span></div></div>
+      <p class="muted">Vista previa del panel. Los datos reales aparecen cuando añades tu primer sitio.</p>
+    </div>
+  </div>
+
+  <section id="como" class="section"><h2>Cómo funciona</h2>
+    <div class="cards">
+      <div class="card"><b>1. Añade tu sitio</b><p>Pega la URL de tu web. La verificamos y la guardamos.</p></div>
+      <div class="card"><b>2. Lo vigilamos</b><p>El servidor revisa tu sitio cada 1, 5 o 10 minutos, según tu plan, con reintentos antes de declarar una caída.</p></div>
+      <div class="card"><b>3. Te avisamos</b><p>Si cae, vuelve, o el SSL está por vencer, recibes una alerta por correo.</p></div>
+    </div>
+  </section>
+
+  <section id="funciones" class="section"><h2>Funciones</h2>
+    <div class="cards">
+      <div class="card"><b>Detección de caídas</b><p>HTTP y HTTPS, código de estado y hasta 3 reintentos.</p></div>
+      <div class="card"><b>Alertas por correo</b><p>Caída, recuperación y SSL por vencer.</p></div>
+      <div class="card"><b>Monitoreo SSL</b><p>Revisamos cuándo vence tu certificado.</p></div>
+      <div class="card"><b>Tiempo de respuesta</b><p>Medimos cada revisión en milisegundos.</p></div>
+      <div class="card"><b>AI de incidentes</b><p>Explica el error y sugiere pasos para arreglarlo (planes Pro y Empresarial).</p></div>
+      <div class="card"><b>Informes</b><p>Historial, incidentes y actividad por hora.</p></div>
+    </div>
+  </section>
+
+  <section id="precios" class="section"><h2>Precios en USD</h2>
+    <div class="cards" id="plans"></div>
+  </section>
+
+  <section id="faq" class="section"><h2>Preguntas frecuentes</h2>
+    <details><summary>¿Los datos de uptime son reales?</summary><p>Sí. Cada número del panel sale de revisiones reales del servidor. Si un sitio no tiene revisiones, el panel lo dice, no inventa un porcentaje.</p></details>
+    <details><summary>¿Qué pasa si mi sitio cae?</summary><p>Después de 3 reintentos fallidos, se abre un incidente, se te avisa por correo y cuando vuelve se registra la recuperación.</p></details>
+    <details><summary>¿Cómo se activa un plan de pago?</summary><p>Solo cuando el proveedor de pago confirma el cobro por webhook verificado. Nunca se activa solo por volver del navegador.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Sí, en Suscripción. Mantienes el acceso hasta el fin del período pagado.</p></details>
+  </section>
+
+  <section id="contacto" class="section"><h2>Contacto</h2>
+    <form id="contactForm" class="form"><input name="name" placeholder="Tu nombre" required><input name="email" type="email" placeholder="Tu correo" required><textarea name="message" placeholder="Tu mensaje" required></textarea><button class="btn">Enviar mensaje</button><p id="contactMsg" class="muted"></p></form>
+  </section>
+
+  <section class="section"><h2>Términos y privacidad</h2>
+    <p><b>Términos:</b> SiteGuard AI solo hace revisiones HTTP/HTTPS seguras contra sitios públicos. No ejecuta código en los sitios monitoreados ni escanea redes internas. Los planes de pago se renuevan cada mes y se pueden cancelar en cualquier momento.</p>
+    <p><b>Privacidad:</b> Guardamos solo lo necesario para monitorear tus sitios y avisarte: tu cuenta, tus sitios, las revisiones, los incidentes y los pagos. No vendemos tus datos. Puedes pedir la eliminación de tu cuenta escribiendo a contacto.</p>
+  </section>
+</main>
+
+<!-- AUTH -->
+<section id="view-login" class="view hidden"><h2>Entrar</h2><form id="loginForm" class="form"><input name="email" type="email" placeholder="Correo" required><input name="password" type="password" placeholder="Contraseña" required><button class="btn">Entrar</button><p class="error" id="loginErr"></p></form></section>
+<section id="view-register" class="view hidden"><h2>Crear cuenta gratis</h2><p class="muted">La primera cuenta creada es la administradora.</p><form id="registerForm" class="form"><input name="name" placeholder="Tu nombre" required><input name="email" type="email" placeholder="Correo" required><input name="password" type="password" placeholder="Contraseña (mín. 6 caracteres)" required><button class="btn">Crear mi cuenta</button><p class="error" id="registerErr"></p></form></section>
+
+<!-- DASHBOARD -->
+<section id="view-app" class="view hidden">
+  <div class="apphead"><h2 id="hello">Panel</h2><div><button class="btn ghost" onclick="loadAdmin()">Administrador</button><button class="btn ghost" onclick="logout()">Salir</button></div></div>
+  <p id="planLine" class="muted"></p>
+  <div class="statrow" id="stats"></div>
+  <div class="grid2">
+    <div class="card"><h3>Añadir sitio</h3><form id="addSiteForm" class="form"><input name="name" placeholder="Nombre, ej. Mi tienda" required><input name="url" placeholder="https://tusitio.com" required><button class="btn">Añadir y revisar ahora</button><p class="error" id="addErr"></p></form>
+    <h3>Mis sitios</h3><div id="siteList"></div></div>
+    <div class="card"><h3>Incidentes recientes</h3><div id="incidents"></div><h3>Alertas recientes</h3><div id="alerts"></div><h3>Actividad (revisiones por hora)</h3><div id="activity"></div></div>
+  </div>
+  <div class="card" id="siteDetail"></div>
+  <div class="card"><h3>Suscripción y pagos</h3><div id="billing"></div><div id="payments"></div></div>
+</section>
+<section id="view-admin" class="view hidden"><h2>Panel del administrador</h2><div id="adminBody"><p class="muted">Cargando…</p></div><button class="btn ghost" onclick="show('app')">Volver al panel</button></section>
+
+<footer><p>SiteGuard AI — Tu sitio web. Siempre monitoreado. · <a href="#precios">Precios</a> · <a href="#contacto">Contacto</a></p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
