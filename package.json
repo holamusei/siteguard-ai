@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","nodemailer":"^6.9.16","pg":"^8.13.1"},"description":"SiteGuard AI — Tu sitio web. Siempre monitoreado. Monitoreo real de sitios web, alertas y suscripciones.","engines":{"node":">=20"},"main":"server.js","name":"siteguard-ai","scripts":{"dev":"node server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
